@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="NetWatch network monitoring dashboard demo">
+<title>NetWatch — Network Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>NET<span class="cyan">WATCH</span><small>NETWORK INTELLIGENCE</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+    <button class="nav-link" data-view="topology"><span>⌘</span> Network topology</button>
+    <button class="nav-link" data-view="devices"><span>▦</span> Devices <b class="nav-count" id="deviceNavCount">8</b></button>
+    <button class="nav-link" data-view="analytics"><span>⌁</span> Traffic analytics</button>
+    <button class="nav-link" data-view="iptools"><span>⌖</span> IP tools</button>
+  </nav>
+  <div class="side-label second">SYSTEM</div>
+  <nav><button class="nav-link" data-view="alerts"><span>♧</span> Alerts <b class="alert-dot"></b></button></nav>
+  <div class="sidebar-bottom">
+    <div class="plan-card"><div class="plan-icon">✳</div><strong>Demo environment</strong><p>Monitoring data is simulated for this portfolio project.</p><span class="plan-status"><i></i> SANDBOX ACTIVE</span></div>
+    <div class="profile"><div class="avatar">NW</div><div><strong>Network Admin</strong><small>Local workspace</small></div><span class="more">•••</span></div>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="pageName">Overview</b></div><div class="top-actions"><div class="live-pill"><i></i> DEMO STREAM</div><button class="icon-btn" id="themeBtn" title="Toggle appearance">◐</button><button class="icon-btn notification-btn" data-view="alerts">♧<i></i></button><div class="top-avatar">NW</div></div></header>
+<section class="content">
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> NETWORK OPERATIONS CENTER</div><h1 id="heading">Network <em>overview.</em></h1><p id="subheading">Your infrastructure at a glance. Monitor performance and health.</p></div><div class="heading-actions"><span class="updated"><i></i> Updated <b id="updatedAt">just now</b></span><button class="btn btn-primary" id="refreshBtn"><span>↻</span> Refresh data</button></div></div>
+
+<div class="view active" id="view-overview">
+<div class="stat-grid">
+ <article class="stat-card"><div class="stat-top"><span>NETWORK UPTIME</span><span class="stat-icon green">◷</span></div><div class="stat-value" id="uptime">99.98<span>%</span></div><div class="stat-foot"><span class="positive">↗ 0.02%</span><span>vs. last 24 hours</span></div><div class="spark green-spark"><svg viewBox="0 0 120 30"><path d="M0 22 L12 18 23 21 35 12 47 16 59 9 71 14 83 6 95 11 108 4 120 7"/></svg></div></article>
+ <article class="stat-card"><div class="stat-top"><span>AVERAGE LATENCY</span><span class="stat-icon blue">⌁</span></div><div class="stat-value"><span id="latency">24</span><small>ms</small></div><div class="stat-foot"><span class="positive">↓ 4.2%</span><span>vs. last 24 hours</span></div><div class="spark blue-spark"><svg viewBox="0 0 120 30"><path d="M0 8 L12 14 23 10 35 18 47 12 59 20 71 14 83 22 95 16 108 25 120 19"/></svg></div></article>
+ <article class="stat-card"><div class="stat-top"><span>DOWNLOAD SPEED</span><span class="stat-icon purple">↓</span></div><div class="stat-value"><span id="download">284.6</span><small>Mbps</small></div><div class="stat-foot"><span class="positive">↗ 8.6%</span><span>vs. last 24 hours</span></div><div class="spark purple-spark"><svg viewBox="0 0 120 30"><path d="M0 25 L12 20 23 22 35 14 47 18 59 9 71 12 83 5 95 10 108 2 120 4"/></svg></div></article>
+ <article class="stat-card"><div class="stat-top"><span>CONNECTED DEVICES</span><span class="stat-icon orange">▦</span></div><div class="stat-value" id="deviceCount">08</div><div class="stat-foot"><span class="positive">● 7 online</span><span>1 offline</span></div><div class="device-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div></article>
+</div>
+<div class="dashboard-grid">
+ <article class="panel traffic-panel"><div class="panel-head"><div><h3>Network traffic</h3><p>Bandwidth utilization over time</p></div><div class="chart-legend"><span><i class="legend-download"></i> Download</span><span><i class="legend-upload"></i> Upload</span><select id="chartRange"><option value="24">Last 24 hours</option><option value="12">Last 12 hours</option><option value="6">Last 6 hours</option></select></div></div><div class="chart-summary"><strong id="chartDownload">284.6 <small>Mbps</small></strong><span>Current throughput</span><b class="positive">↗ 8.6%</b></div><div class="chart-wrap"><canvas id="trafficChart"></canvas></div><div class="chart-x"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div></article>
+ <article class="panel health-panel"><div class="panel-head"><div><h3>Network health</h3><p>Overall infrastructure status</p></div><span class="tiny-live"><i></i> LIVE</span></div><div class="health-ring"><div class="ring"><div><strong>96</strong><small>HEALTH SCORE</small></div></div></div><div class="health-list"><div><span><i class="dot green-dot"></i> Connectivity</span><b>Optimal</b></div><div><span><i class="dot blue-dot"></i> Performance</span><b>Excellent</b></div><div><span><i class="dot purple-dot"></i> Security</span><b>Good</b></div></div></article>
+</div>
+<div class="bottom-grid">
+ <article class="panel devices-panel"><div class="panel-head"><div><h3>Connected devices</h3><p>Recently detected endpoints</p></div><button class="text-btn" data-view="devices">View all →</button></div><div class="table-scroll"><table><thead><tr><th>DEVICE</th><th>IP ADDRESS</th><th>TYPE</th><th>STATUS</th><th>LATENCY</th></tr></thead><tbody id="recentDevices"></tbody></table></div></article>
+ <article class="panel alerts-panel"><div class="panel-head"><div><h3>Recent alerts</h3><p>System events & notifications</p></div><button class="text-btn" data-view="alerts">All alerts →</button></div><div id="recentAlerts" class="alert-list"></div></article>
+</div>
+<div class="disclaimer"><span>ⓘ</span><div><b>Demo environment</b><p>Dashboard metrics, device statuses, traffic and alerts are generated sample data. This static demo does not scan your actual network.</p></div></div>
+</div>
+
+<div class="view" id="view-topology"><div class="panel topology-panel"><div class="panel-head"><div><h3>Network topology map</h3><p>Illustrative layout of a sample local network</p></div><span class="tiny-live"><i></i> SIMULATED</span></div><div class="topology" id="topology"><svg class="topology-lines" viewBox="0 0 900 480" preserveAspectRatio="none"><path d="M450 80 L450 180 M450 180 L150 310 M450 180 L350 310 M450 180 L550 310 M450 180 L750 310 M150 310 L150 400 M350 310 L350 400 M550 310 L550 400 M750 310 L750 400"/></svg><div class="node router-node"><span>⌁</span><b>Core Router</b><small>192.168.1.1</small><i></i></div><div class="node switch-node"><span>▤</span><b>Network Switch</b><small>192.168.1.2</small><i></i></div><div class="node client n1"><span>▣</span><b>Workstation 01</b><small>192.168.1.10</small><i></i></div><div class="node client n2"><span>▣</span><b>Workstation 02</b><small>192.168.1.11</small><i></i></div><div class="node client n3"><span>▣</span><b>Access Point</b><small>192.168.1.20</small><i></i></div><div class="node client n4"><span>▣</span><b>NAS Storage</b><small>192.168.1.30</small><i></i></div><div class="node client n5"><span>▣</span><b>Printer</b><small>192.168.1.40</small><i></i></div><div class="topology-note">NETWORK FLOW <span>━━━━</span> ACTIVE LINK</div></div></div></div>
+
+<div class="view" id="view-devices"><article class="panel"><div class="panel-head"><div><h3>Device inventory</h3><p>Sample endpoints on the monitored network</p></div><div class="table-tools"><input id="deviceSearch" placeholder="Search devices…"><select id="statusFilter"><option value="all">All statuses</option><option value="Online">Online</option><option value="Offline">Offline</option></select></div></div><div class="table-scroll"><table><thead><tr><th>DEVICE</th><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>TYPE</th><th>STATUS</th><th>LATENCY</th></tr></thead><tbody id="allDevices"></tbody></table></div></article></div>
+
+<div class="view" id="view-analytics"><div class="stat-grid mini-stats"><article class="stat-card"><div class="stat-top"><span>PEAK DOWNLOAD</span><span class="stat-icon blue">↓</span></div><div class="stat-value">412.8<small>Mbps</small></div><div class="stat-foot"><span>Today at 14:32</span></div></article><article class="stat-card"><div class="stat-top"><span>PEAK UPLOAD</span><span class="stat-icon purple">↑</span></div><div class="stat-value">96.2<small>Mbps</small></div><div class="stat-foot"><span>Today at 11:08</span></div></article><article class="stat-card"><div class="stat-top"><span>DATA TRANSFERRED</span><span class="stat-icon green">⇄</span></div><div class="stat-value">1.84<small>TB</small></div><div class="stat-foot"><span>Last 30 days · sample</span></div></article><article class="stat-card"><div class="stat-top"><span>PACKET LOSS</span><span class="stat-icon orange">⌁</span></div><div class="stat-value">0.02<small>%</small></div><div class="stat-foot"><span class="positive">Within threshold</span></div></article></div><article class="panel"><div class="panel-head"><div><h3>Traffic performance</h3><p>Sample throughput trend · Mbps</p></div><span class="tiny-live"><i></i> SAMPLE DATA</span></div><div class="chart-wrap large-chart"><canvas id="analyticsChart"></canvas></div></article><article class="panel protocol-panel"><div class="panel-head"><div><h3>Protocol distribution</h3><p>Illustrative traffic composition</p></div></div><div class="protocols"><div><span>HTTPS</span><div class="progress"><i style="width:62%"></i></div><b>62%</b></div><div><span>DNS</span><div class="progress"><i style="width:14%"></i></div><b>14%</b></div><div><span>SSH</span><div class="progress"><i style="width:9%"></i></div><b>9%</b></div><div><span>Other</span><div class="progress"><i style="width:15%"></i></div><b>15%</b></div></div></article></div>
+
+<div class="view" id="view-iptools"><div class="tools-grid"><article class="panel tool-card"><div class="tool-icon">⌖</div><h3>IPv4 Address Analyzer</h3><p>Validate an IPv4 address and inspect its address class and type.</p><label for="ipInput">IP ADDRESS</label><div class="input-row"><input id="ipInput" value="192.168.1.25" placeholder="e.g. 192.168.1.25"><button class="btn btn-primary" id="analyzeIp">Analyze</button></div><div class="result-box" id="ipResult"><span class="muted">Enter an IPv4 address to analyze.</span></div></article><article class="panel tool-card"><div class="tool-icon purple-icon">⌁</div><h3>Subnet Calculator</h3><p>Calculate network address, broadcast address and usable host range.</p><label for="cidrInput">IP ADDRESS / CIDR</label><div class="input-row"><input id="cidrInput" value="192.168.1.0/24" placeholder="192.168.1.0/24"><button class="btn btn-primary" id="calculateSubnet">Calculate</button></div><div class="result-box" id="subnetResult"><span class="muted">Enter an address with CIDR notation.</span></div></article><article class="panel tool-card ping-card"><div class="tool-icon green-icon">⌁</div><h3>Latency Test Simulator</h3><p>Run a visual sample latency test. Results are simulated, not ICMP ping.</p><label for="hostInput">HOST / IP</label><div class="input-row"><input id="hostInput" value="gateway.local" placeholder="Enter host"><button class="btn btn-primary" id="runPing">Run test</button></div><div class="ping-result" id="pingResult"><strong>— <small>ms</small></strong><span>Awaiting test</span></div></article></div></div>
+
+<div class="view" id="view-alerts"><article class="panel"><div class="panel-head"><div><h3>System alerts</h3><p>Sample events from the demo monitoring environment</p></div><button class="btn btn-outline" id="clearAlerts">Clear read alerts</button></div><div class="alert-full-list" id="allAlerts"></div></article></div>
+<footer><span>NETWATCH <b>v1.0.0</b></span><span>BUILT FOR NETWORK VISIBILITY <i>•</i> STATIC DEMO</span></footer>
+</section></main></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
